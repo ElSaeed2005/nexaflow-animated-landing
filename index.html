@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NexaFlow — Analytics that move as fast as your team</title>
-  <meta name="description" content="NexaFlow turns raw product data into live dashboards your whole team understands. Portfolio concept: animated SaaS landing page by Mohamed Esmail.">
-  <meta property="og:title" content="NexaFlow — Animated SaaS Landing Page">
-  <meta property="og:description" content="Animated landing page concept with GSAP scroll animations, live dashboard mockup and pricing. Designed & built by Mohamed Esmail.">
+  <title>JARVIS — Your AI chief of staff</title>
+  <meta name="description" content="JARVIS is an AI assistant that answers, schedules, writes, reminds and automates — in Arabic and English. Portfolio concept by Mohamed Esmail.">
+  <meta property="og:title" content="JARVIS — Your AI chief of staff">
+  <meta property="og:description" content="Animated AI-assistant landing page concept with voice orb, live chat mockup, GSAP motion and a .NET backend. Designed & built by Mohamed Esmail.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/og-cover.svg">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -21,53 +21,98 @@
   <div class="glow glow-3" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="logo" href="#" aria-label="NexaFlow home">
+    <a class="logo" href="#" aria-label="JARVIS home">
       <img src="assets/logo.svg" alt="" width="30" height="30">
-      <span>Nexa<em>Flow</em></span>
+      <span>JAR<em>VIS</em></span>
     </a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#features">Features</a>
-      <a href="#product">Product</a>
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
       <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-nav" href="#pricing">Start free</a>
+    <a class="btn btn-nav" href="#demo">Book a demo</a>
   </header>
 
   <main>
     <!-- ================= HERO ================= -->
     <section class="hero">
-      <p class="badge reveal"><span class="badge-dot"></span> Portfolio concept · Animated landing page</p>
-      <h1 id="headline">Analytics that move as fast as your team</h1>
-      <p class="sub reveal">NexaFlow turns raw product data into live dashboards your whole team actually understands — no spreadsheets, no waiting, no guesswork.</p>
+      <p class="badge reveal"><span class="badge-dot"></span> Portfolio concept · AI assistant</p>
+      <h1 id="headline">Meet JARVIS, the AI that runs your day</h1>
+      <p class="sub reveal">Your AI chief of staff. JARVIS answers, schedules, writes, reminds and automates — across your calendar, inbox, messages and smart office — in Arabic and English, by voice or text, before you even ask twice.</p>
       <div class="cta reveal">
-        <a class="btn" href="#pricing">Start free trial</a>
-        <a class="btn btn-ghost" href="#product">Watch it in action</a>
+        <a class="btn" href="#demo">Book a live demo</a>
+        <a class="btn btn-ghost" href="#results">See measured results</a>
       </div>
+      <ul class="proof-strip reveal" aria-label="JARVIS in numbers">
+        <li><strong>86,000+</strong><span>people &amp; teams onboard</span></li>
+        <li><strong>2.4M</strong><span>tasks completed every week</span></li>
+        <li><strong>0.8s</strong><span>median voice response</span></li>
+        <li><strong>11 hrs</strong><span>saved per user, per month</span></li>
+      </ul>
 
-      <!-- Dashboard mockup built in HTML/CSS -->
-      <div class="dashboard reveal" id="dashboard" role="img" aria-label="NexaFlow dashboard preview showing revenue, active users and a growth chart">
-        <div class="dash-head">
-          <div class="dots" aria-hidden="true"><i class="d-red"></i><i class="d-amber"></i><i class="d-green"></i></div>
-          <span class="dash-url">app.nexaflow.io/dashboard</span>
-          <span class="dash-live"><span class="badge-dot"></span> Live</span>
+      <!-- Voice orb + live chat + activity dashboard -->
+      <div class="jarvis-stage">
+        <div class="orb-card reveal">
+          <div class="orb-wrap" aria-hidden="true">
+            <span class="orb-ring ring-1"></span>
+            <span class="orb-ring ring-2"></span>
+            <span class="orb-ring ring-3"></span>
+            <div class="orb"><span class="orb-core"></span></div>
+          </div>
+          <p class="orb-status"><span class="badge-dot"></span> Listening… try “Jarvis, brief me”</p>
+          <div class="waveform" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="chat" id="chat" aria-label="Example conversation with JARVIS">
+            <div class="chat-log" id="chat-log"></div>
+          </div>
         </div>
-        <div class="stats">
-          <article class="stat">
-            <strong>$<span class="count" data-to="128">0</span>K</strong>
-            <p>Revenue this month <em>+24%</em></p>
-          </article>
-          <article class="stat">
-            <strong><span class="count" data-to="48210">0</span></strong>
-            <p>Active users <em>+18%</em></p>
-          </article>
-          <article class="stat">
-            <strong><span class="count" data-to="96">0</span>%</strong>
-            <p>Retention rate <em>+6%</em></p>
-          </article>
-        </div>
-        <div class="chart">
-          <div class="chart-head"><span>Growth overview</span><span>Last 12 weeks</span></div>
-          <div class="bars" id="bars"></div>
+
+        <div class="dashboard reveal" id="dashboard" role="img" aria-label="JARVIS activity dashboard showing tasks completed, hours saved and a weekly activity chart">
+          <div class="dash-head">
+            <div class="dots" aria-hidden="true"><i class="d-red"></i><i class="d-amber"></i><i class="d-green"></i></div>
+            <span class="dash-url">app.jarvis.ai/activity</span>
+            <span class="plan-chip">PRO PLAN</span><span class="dash-live"><span class="badge-dot"></span> Live</span>
+          </div>
+          <div class="stats">
+            <article class="stat">
+              <strong><span class="count" data-to="12847">0</span></strong>
+              <p>Tasks completed this week <em>+24%</em></p>
+            </article>
+            <article class="stat">
+              <strong><span class="count" data-to="316">0</span>h</strong>
+              <p>Hours saved for your team <em>+18%</em></p>
+            </article>
+            <article class="stat">
+              <strong><span class="count" data-to="98">0</span>%</strong>
+              <p>Handled with no follow-up <em>+6%</em></p>
+            </article>
+          </div>
+          <div class="chart">
+            <div class="chart-head"><span>Tasks handled per week</span><span>Last 12 weeks</span></div>
+            <div class="bars" id="bars"></div>
+          </div>
+          <ul class="activity-feed" aria-label="Recent JARVIS activity">
+            <li><span class="feed-icon">📅</span><span><strong>Rescheduled</strong> dentist to Thursday 6:30 PM and told Sara on WhatsApp</span><time>2m</time></li>
+            <li><span class="feed-icon">✉️</span><span><strong>Drafted</strong> reply to the Q3 proposal thread — waiting for your approval</span><time>14m</time></li>
+            <li><span class="feed-icon">🏠</span><span><strong>Office ready</strong> — lights, AC and meeting screen set for the 10:00 call</span><time>31m</time></li>
+            <li><span class="feed-icon">🔎</span><span><strong>Brief ready</strong> — 6 sources summarised on competitor pricing</span><time>1h</time></li>
+          </ul>
+          <div class="usage-panel" aria-label="JARVIS usage this month">
+            <div class="usage-ring">
+              <svg viewBox="0 0 120 120" width="104" height="104" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-value" id="usage-ring-value" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div class="usage-ring-label"><strong><span id="usage-percent">0</span>%</strong><span>of monthly<br>capacity</span></div>
+            </div>
+            <div class="usage-bars">
+              <div class="ubar"><div class="ubar-head"><span>Voice minutes</span><strong>1,240 / 2,000</strong></div><div class="ubar-track"><span class="ubar-fill" style="--w:62%"></span></div></div>
+              <div class="ubar"><div class="ubar-head"><span>Automated tasks</span><strong>8,412 / 10,000</strong></div><div class="ubar-track"><span class="ubar-fill" style="--w:84%"></span></div></div>
+              <div class="ubar"><div class="ubar-head"><span>Connected integrations</span><strong>18 / 40</strong></div><div class="ubar-track"><span class="ubar-fill" style="--w:45%"></span></div></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -77,41 +122,162 @@
       <div class="marquee-track" id="marquee-track"></div>
     </div>
 
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section" id="how">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="reveal">From “I need an assistant” to a handled day in one afternoon</h2>
+      <p class="lead reveal">No training manuals, no prompt engineering degree. Connect your tools, talk like a human, approve what matters.</p>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">01</span>
+          <h3>Connect your world in minutes</h3>
+          <p>One-click connections for Google Calendar, Gmail, WhatsApp, Slack, Notion and your smart-home hub. JARVIS learns your routines from the last 90 days — who you meet, how you write, when you focus — median setup is 12 minutes, reviewed with a human onboarding specialist.</p>
+          <p class="step-meta">40+ integrations · learns your routines automatically</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">02</span>
+          <h3>Just ask — voice or text, Arabic or English</h3>
+          <p>“Jarvis, move my 3 PM, draft an apology to the client, and remind me to call Mum at 8.” One sentence becomes a rescheduled meeting, a drafted message in your tone, and a reminder that actually fires. Median response: 0.8 seconds.</p>
+          <p class="step-meta">Natural conversation · Egyptian Arabic dialect included</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">03</span>
+          <h3>Approve the important, automate the rest</h3>
+          <p>You set the guardrails once: JARVIS books, reminds and organises on its own, but anything that spends money or speaks for you waits for a one-tap approval. Every action is logged and reversible.</p>
+          <p class="step-meta">Approval guardrails · full activity log · undo anything</p>
+        </li>
+      </ol>
+    </section>
+
     <!-- ================= FEATURES ================= -->
     <section class="section" id="features">
-      <h2 class="reveal">Everything you need to grow, in one place</h2>
-      <p class="lead reveal">Built for startups and product teams who want answers in seconds, not reports next week.</p>
+      <p class="eyebrow reveal">Capabilities</p>
+      <h2 class="reveal">One assistant for your whole day</h2>
+      <p class="lead reveal">Built for founders, executives and busy teams who lose hours to coordination instead of work.</p>
       <div class="grid">
         <article class="card reveal">
-          <div class="icon" aria-hidden="true">⚡</div>
-          <h3>Real-time dashboards</h3>
-          <p>Metrics update the moment events happen, so decisions are based on now — not yesterday's export.</p>
+          <div class="icon" aria-hidden="true">🎙️</div>
+          <h3>Voice commands</h3>
+          <p>Talk naturally — in the car, in the kitchen, between meetings. JARVIS understands context, follow-ups and interruptions, not just keywords.</p>
         </article>
         <article class="card reveal">
-          <div class="icon" aria-hidden="true">🎯</div>
-          <h3>Funnels that explain</h3>
-          <p>See exactly where users drop off and why, with automatic insights written in plain language.</p>
+          <div class="icon" aria-hidden="true">📅</div>
+          <h3>Calendar &amp; reminders</h3>
+          <p>Books, moves and protects your time. Double-bookings resolved, travel time added, and reminders that escalate until you acknowledge them.</p>
         </article>
         <article class="card reveal">
-          <div class="icon" aria-hidden="true">🔔</div>
-          <h3>Smart alerts</h3>
-          <p>Get notified in Slack or WhatsApp when revenue spikes, churn risks rise, or a campaign takes off.</p>
+          <div class="icon" aria-hidden="true">✉️</div>
+          <h3>Email &amp; message drafting</h3>
+          <p>Replies drafted in your voice, threads summarised in three lines, follow-ups sent on schedule. You approve; JARVIS writes.</p>
         </article>
         <article class="card reveal">
-          <div class="icon" aria-hidden="true">🧩</div>
-          <h3>60+ integrations</h3>
-          <p>Stripe, Shopify, Meta Ads, Google Analytics and more — connected in minutes, no engineers needed.</p>
+          <div class="icon" aria-hidden="true">🏠</div>
+          <h3>Smart home &amp; office</h3>
+          <p>Lights, AC, screens and locks, orchestrated around your calendar. The meeting room is ready before you walk in; home is calm when you return.</p>
         </article>
         <article class="card reveal">
-          <div class="icon" aria-hidden="true">👥</div>
-          <h3>Team workspaces</h3>
-          <p>Marketing, product and founders each get their own view of the same trusted numbers.</p>
+          <div class="icon" aria-hidden="true">🔎</div>
+          <h3>Research &amp; summaries</h3>
+          <p>“Brief me before the call.” JARVIS reads the thread, the deck and the market, then hands you a one-page brief with sources.</p>
         </article>
         <article class="card reveal">
-          <div class="icon" aria-hidden="true">🔒</div>
-          <h3>Privacy first</h3>
-          <p>GDPR-ready, encrypted end to end, and your data is never sold or used to train models.</p>
+          <div class="icon" aria-hidden="true">🌍</div>
+          <h3>Arabic + English, natively</h3>
+          <p>Switch mid-sentence. Egyptian dialect, Modern Standard Arabic and English in one conversation — with RTL documents to match.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- ================= CASE STUDY ================= -->
+    <section class="section" id="results">
+      <p class="eyebrow reveal">Customer story</p>
+      <h2 class="reveal">A 40-person agency gave every lead their Fridays back</h2>
+      <div class="case-grid">
+        <figure class="case-visual reveal">
+          <img src="assets/case-study-visual.svg" alt="Illustrative JARVIS results dashboard: hours saved per week over 90 days" loading="lazy">
+          <figcaption>Illustrative concept visual. Brightline Studio is a fictional company created for this portfolio piece.</figcaption>
+        </figure>
+        <div class="case-copy">
+          <h3 class="reveal">The problem</h3>
+          <p class="reveal">Brightline Studio, a 40-person creative agency in Cairo and Dubai, was drowning in coordination. Account leads spent 9+ hours a week scheduling, chasing approvals and rewriting the same client updates. Two human assistants were maxed out, response times to clients averaged 5 hours, and Fridays — meant for creative work — had become admin days.</p>
+          <h3 class="reveal">What changed</h3>
+          <p class="reveal">Each lead got JARVIS connected to their calendar, inbox and WhatsApp. Meetings booked and moved themselves, client updates were drafted from project notes in each lead's voice, and reminders escalated until acknowledged. Anything client-facing still needed one-tap approval, so quality never slipped. Within a month, scheduling messages dropped 78% and the agency stopped interviewing for a third assistant.</p>
+          <div class="case-stats reveal">
+            <div><strong>11.4 hrs</strong><span>saved per lead, per week, measured over 90 days</span></div>
+            <div><strong>-78%</strong><span>scheduling messages across the agency</span></div>
+            <div><strong>38 min</strong><span>median client response, down from 5 hours</span></div>
+            <div><strong>23 days</strong><span>to pay back a full year of JARVIS Team</span></div>
+          </div>
+          <blockquote class="case-quote reveal">
+            <p>“It feels like hiring a chief of staff for every lead. The approval guardrails convinced our partners; the reclaimed Fridays convinced everyone else.”</p>
+            <cite>Layla Haddad — Managing Partner, Brightline Studio</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section" id="testimonials">
+      <p class="eyebrow reveal">Loved by busy people</p>
+      <h2 class="reveal">Days that run themselves</h2>
+      <p class="lead reveal">Illustrative testimonials written for this concept — the format mirrors how real product proof is presented: a named person, a role, and a number.</p>
+      <div class="testi-grid">
+        <figure class="testi reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“I brief JARVIS in the car in Arabic and my inbox is drafted, sorted and scheduled by the time I park. That's 90 minutes back, daily.”</blockquote>
+          <figcaption><span class="avatar av-1">OM</span><span><strong>Omar Mansour</strong><small>Founder, Northwind Ventures · Cairo</small></span></figcaption>
+          <p class="testi-metric">90 min saved daily</p>
+        </figure>
+        <figure class="testi reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“It rescheduled a clinic, told the patient on WhatsApp, and updated my calendar before I'd finished my coffee. My receptionist now does real work.”</blockquote>
+          <figcaption><span class="avatar av-2">SK</span><span><strong>Dr. Sara Khalil</strong><small>Dental clinic owner · Nasr City</small></span></figcaption>
+          <p class="testi-metric">14 hrs/week off reception</p>
+        </figure>
+        <figure class="testi reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Meeting briefs with sources changed my board prep. I walk in knowing the numbers, the risks and who said what last time.”</blockquote>
+          <figcaption><span class="avatar av-3">DA</span><span><strong>Daniel Adeyemi</strong><small>COO, Paperplane · London &amp; Dubai</small></span></figcaption>
+          <p class="testi-metric">Board prep 3h → 25 min</p>
+        </figure>
+        <figure class="testi reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“The office is ready before I arrive — screen on, AC set, agenda printed to my phone. Clients think I hired three people.”</blockquote>
+          <figcaption><span class="avatar av-4">NE</span><span><strong>Nour El-Din</strong><small>Real-estate broker · New Cairo</small></span></figcaption>
+          <p class="testi-metric">Zero setup between meetings</p>
+        </figure>
+        <figure class="testi reveal">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Guardrails are the killer feature. JARVIS drafts and organises freely, but nothing spends or sends without my tap. Total control, zero busywork.”</blockquote>
+          <figcaption><span class="avatar av-5">MR</span><span><strong>Maya Rosen</strong><small>CMO, Lumen Skin Labs · Tel Aviv</small></span></figcaption>
+          <p class="testi-metric">0 unapproved sends in 6 months</p>
+        </figure>
+        <figure class="testi testi-cta reveal">
+          <h3>Your day could run itself</h3>
+          <p>Join 86,000+ people and teams who handed the busywork to JARVIS.</p>
+          <a class="btn" href="#demo">Book a live demo</a>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH ================= -->
+    <section class="section" id="research">
+      <div class="split research-split">
+        <div>
+          <p class="eyebrow reveal">2026 Time &amp; Attention Report</p>
+          <h2 class="reveal">Knowledge workers lose a day a week to coordination</h2>
+          <p class="lead reveal">Our annual survey of 2,140 founders, executives and team leads (November 2026, MENA, EU and US) measured where the week actually goes.</p>
+          <div class="research-bars reveal">
+            <div class="rbar"><div class="rbar-head"><span>Spend 5+ hrs/week scheduling &amp; chasing</span><strong>81%</strong></div><div class="rbar-track"><span class="rbar-fill fill-1" style="--w:81%"></span></div></div>
+            <div class="rbar"><div class="rbar-head"><span>Would delegate inbox triage to AI</span><strong>73%</strong></div><div class="rbar-track"><span class="rbar-fill fill-3" style="--w:73%"></span></div></div>
+            <div class="rbar"><div class="rbar-head"><span>Trust AI to send without approval</span><strong>18%</strong></div><div class="rbar-track"><span class="rbar-fill fill-2" style="--w:18%"></span></div></div>
+            <div class="rbar"><div class="rbar-head"><span>Prefer voice over typing for quick tasks</span><strong>66%</strong></div><div class="rbar-track"><span class="rbar-fill fill-1" style="--w:66%"></span></div></div>
+          </div>
+          <p class="fine-print reveal">Illustrative research content for this portfolio concept. Sample: 2,140 knowledge workers, surveyed 3–21 November 2026.</p>
+        </div>
+        <figure class="research-visual reveal">
+          <img src="assets/research-visual.svg" alt="Illustrative chart from the 2026 Time and Attention Report" loading="lazy">
+        </figure>
       </div>
     </section>
 
@@ -119,22 +285,22 @@
     <section class="section" id="product">
       <div class="split">
         <div>
-          <h2 class="reveal">Your business, in your pocket</h2>
-          <p class="lead reveal">Check revenue between meetings, approve campaigns from the taxi, and never wonder how today is going again.</p>
+          <h2 class="reveal">Your chief of staff, in your pocket</h2>
+          <p class="lead reveal">A morning brief before your first coffee, approvals in one tap between meetings, and a day that rearranges itself when life happens.</p>
           <ul class="checks">
-            <li class="reveal"><strong>One-tap reports</strong> — share a live link with investors or your team</li>
-            <li class="reveal"><strong>Arabic &amp; English</strong> — full RTL support out of the box</li>
-            <li class="reveal"><strong>Works offline</strong> — your latest numbers, even without signal</li>
+            <li class="reveal"><strong>Morning brief</strong> — calendar, priorities and overnight messages in 60 seconds</li>
+            <li class="reveal"><strong>Arabic &amp; English</strong> — voice, text and documents, RTL included</li>
+            <li class="reveal"><strong>Works offline</strong> — reminders and routines fire even without signal</li>
           </ul>
         </div>
-        <div class="phone reveal" id="phone" role="img" aria-label="NexaFlow mobile app preview">
+        <div class="phone reveal" id="phone" role="img" aria-label="JARVIS mobile app preview">
           <div class="screen">
-            <p class="screen-hi">Good morning</p>
-            <h3>Today at a glance</h3>
-            <div class="ring"><div>78%</div></div>
-            <div class="mini"><strong>$4,280</strong><p>Sales today · +31% vs yesterday</p></div>
-            <div class="mini"><strong>1,204</strong><p>New signups · best day this month</p></div>
-            <div class="mini"><strong>3 alerts</strong><p>Churn risk down · Campaign ROI up</p></div>
+            <p class="screen-hi">Good morning, Mohamed</p>
+            <h3>Today, handled</h3>
+            <div class="ring"><div>86%</div></div>
+            <div class="mini"><strong>9 tasks done</strong><p>Meetings moved · drafts ready · brief sent</p></div>
+            <div class="mini"><strong>3 approvals</strong><p>2 emails · 1 payment — tap to review</p></div>
+            <div class="mini"><strong>Next: 10:00</strong><p>Client call · room ready · brief attached</p></div>
           </div>
         </div>
       </div>
@@ -142,57 +308,132 @@
 
     <!-- ================= PRICING ================= -->
     <section class="section" id="pricing">
-      <h2 class="reveal">Simple pricing that scales with you</h2>
+      <p class="eyebrow reveal">Pricing</p>
+      <h2 class="reveal">Cheaper than the hours it gives back</h2>
       <p class="lead reveal">Start free for 14 days. No credit card, cancel anytime.</p>
       <div class="price-grid">
         <article class="plan reveal">
-          <h3>Starter</h3>
-          <p class="amount">$19<small>/mo</small></p>
+          <h3>Personal</h3>
+          <p class="amount">$12<small>/mo</small></p>
           <ul>
-            <li>3 dashboards</li>
-            <li>10K events / month</li>
-            <li>Email alerts</li>
-            <li>2 team seats</li>
+            <li>Voice + text assistant</li>
+            <li>Calendar, reminders &amp; briefs</li>
+            <li>Email &amp; message drafting</li>
+            <li>Arabic + English</li>
           </ul>
-          <a class="btn btn-ghost" href="#pricing">Start free</a>
+          <a class="btn btn-ghost" href="#demo">Start free</a>
         </article>
         <article class="plan plan-hot reveal">
-          <h3>Growth · Popular</h3>
-          <p class="amount">$49<small>/mo</small></p>
+          <h3>Pro · Popular</h3>
+          <p class="amount">$29<small>/mo</small></p>
           <ul>
-            <li>Unlimited dashboards</li>
-            <li>100K events / month</li>
-            <li>Slack &amp; WhatsApp alerts</li>
-            <li>10 team seats</li>
-            <li>Funnel insights</li>
+            <li>Everything in Personal</li>
+            <li>Smart home &amp; office control</li>
+            <li>Research briefs with sources</li>
+            <li>Approval guardrails &amp; activity log</li>
+            <li>Priority voice response</li>
           </ul>
-          <a class="btn" href="#pricing">Start free</a>
+          <a class="btn" href="#demo">Start free</a>
         </article>
         <article class="plan reveal">
-          <h3>Scale</h3>
-          <p class="amount">$119<small>/mo</small></p>
+          <h3>Team</h3>
+          <p class="amount">$79<small>/mo</small></p>
           <ul>
-            <li>Everything in Growth</li>
-            <li>1M events / month</li>
+            <li>Everything in Pro, per seat</li>
+            <li>Shared calendars &amp; handovers</li>
+            <li>Admin controls &amp; audit log</li>
             <li>Custom integrations</li>
-            <li>Unlimited seats</li>
-            <li>Priority support</li>
+            <li>Dedicated onboarding</li>
           </ul>
-          <a class="btn btn-ghost" href="#pricing">Talk to sales</a>
+          <a class="btn btn-ghost" href="#demo">Talk to sales</a>
         </article>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <p class="eyebrow reveal">Questions, answered</p>
+      <h2 class="reveal">Everything people ask before handing over their day</h2>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">How long does setup really take?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Median setup is 12 minutes: connect your calendar, inbox and messaging apps, pick your guardrails, and JARVIS learns your routines from the last 90 days automatically. A human onboarding specialist reviews your first week of actions with you, free.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">Is my data private? Who can see my messages?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Your data is encrypted in transit and at rest, never sold, and never used to train models for other customers. You choose your data region (EU, US or MENA), every JARVIS action is logged for you to review or undo, and one click exports or permanently deletes everything.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">Will JARVIS send messages or spend money without asking?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Only if you tell it to. By default, anything that speaks for you or spends money waits for a one-tap approval with the full draft attached. You can loosen guardrails per category — routine scheduling fully automatic, payments always approved — and tighten them again anytime.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">Which apps and devices does JARVIS work with?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>40+ integrations: Google Calendar, Gmail, Outlook, WhatsApp, Slack, Notion, Todoist, Spotify, Philips Hue, smart locks and AC controllers, plus a REST API and webhooks for anything custom. If it has an API, JARVIS can probably run it.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" type="button" aria-expanded="false">Does JARVIS really understand Arabic?<span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Yes — Egyptian dialect, Modern Standard Arabic and English in the same conversation, spoken or typed. Drafts, briefs and documents come out in the language you asked in, with proper RTL formatting. Switch mid-sentence; JARVIS keeps up.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOOK A DEMO ================= -->
+    <section class="section" id="demo">
+      <div class="split demo-split">
+        <div>
+          <p class="eyebrow reveal">Book a demo</p>
+          <h2 class="reveal">Watch JARVIS run a day like yours</h2>
+          <p class="lead reveal">A 30-minute live walkthrough with a product specialist — your calendar shape, your inbox volume, your questions. Leave with a personal automation plan either way.</p>
+          <ul class="checks">
+            <li class="reveal"><strong>Reply within one business day</strong> — usually much faster</li>
+            <li class="reveal"><strong>No pressure, no card</strong> — the demo and the plan are free</li>
+            <li class="reveal"><strong>Arabic or English</strong> — your call, literally</li>
+          </ul>
+          <figure class="demo-visual reveal">
+            <img src="assets/demo-visual.svg" alt="Illustrative demo booking calendar and video walkthrough" loading="lazy">
+          </figure>
+        </div>
+        <form class="demo-form reveal" id="demo-form" novalidate>
+          <h3>Request your demo</h3>
+          <label>Full name
+            <input type="text" name="name" autocomplete="name" placeholder="Layla Haddad" required>
+          </label>
+          <label>Work email
+            <input type="email" name="email" autocomplete="email" placeholder="layla@yourcompany.com" required>
+          </label>
+          <label>Company
+            <input type="text" name="company" autocomplete="organization" placeholder="Brightline Studio" required>
+          </label>
+          <label>Team size / monthly requests
+            <select name="monthlyOrders">
+              <option value="under-1000">Just me</option>
+              <option value="1000-5000" selected>Small team (2–10)</option>
+              <option value="5000-20000">Team (11–50)</option>
+              <option value="20000-100000">Company (51–500)</option>
+              <option value="100000-plus">Enterprise (500+)</option>
+            </select>
+          </label>
+          <label>What eats your day? <span class="optional">(optional)</span>
+            <textarea name="message" rows="4" maxlength="2000" placeholder="e.g. Scheduling across three time zones and an inbox I never reach zero on…"></textarea>
+          </label>
+          <button class="btn demo-submit" type="submit">Request demo</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="fine-print">Portfolio concept: on localhost this form posts to the JARVIS API backend in this repo; on the public demo it falls back to email.</p>
+        </form>
       </div>
     </section>
 
     <!-- ================= FINAL CTA ================= -->
     <section class="section final">
-      <h2 class="reveal">Ready to see your numbers move?</h2>
-      <p class="lead reveal">Join 4,000+ teams already growing with NexaFlow.</p>
-      <a class="btn btn-big reveal" href="#pricing">Start your free trial</a>
+      <h2 class="reveal">Ready to hand over the busywork?</h2>
+      <p class="lead reveal">Join 86,000+ people whose days run themselves.</p>
+      <a class="btn btn-big reveal" href="#demo">Book your live demo</a>
     </section>
   </main>
 
   <footer class="footer">
-    <span><strong>NexaFlow</strong> — portfolio concept</span>
+    <span><strong>JARVIS</strong> — portfolio concept. Fictional product; metrics, case study, testimonials and research figures are illustrative. Not affiliated with Marvel or Disney.</span>
     <span>Designed &amp; built by Mohamed Esmail · Front-End &amp; Motion Designer</span>
   </footer>
 

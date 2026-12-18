@@ -1,8 +1,8 @@
-# NexaFlow — Animated SaaS Landing Page
+# JARVIS — AI Chief of Staff Landing Page + ASP.NET Core API Backend
 
-A dark, premium **animated landing page concept** for a fictional SaaS analytics product, built as a front-end portfolio project. The page sells one clear service: a high-end animated landing page with a live-looking dashboard, scroll-driven motion, and pricing — the kind of page startups use to convert visitors into trial signups.
+A dark, premium **animated landing page concept** for **JARVIS**, a fictional AI assistant that answers, schedules, writes, reminds and automates — built as a **full-stack portfolio project**: a GSAP-animated front-end with a voice orb, typed chat mockup, case study, testimonials, research stats, FAQ and a working book-a-demo form, plus a real ASP.NET Core Web API backend (.NET 8, zero external NuGet packages) that serves the activity metrics behind token auth and captures demo requests.
 
-> **Portfolio concept.** NexaFlow is a fictional product created for this project. All metrics, prices and brand names on the page are illustrative. Designed & built by **Mohamed Esmail · Front-End & Motion Designer**.
+> **Portfolio concept.** JARVIS here is a fictional product created for this project — **not affiliated with Marvel or Disney**. All metrics, the case study, testimonials, research figures, prices and brand names on the page are illustrative. Designed & built by **Mohamed Esmail · Front-End & Motion Designer**.
 
 ## Screenshots
 
@@ -15,13 +15,16 @@ Full page: ![Full page](screenshots/desktop-full.png)
 ## Features
 
 - **Word-by-word hero headline** animation with gradient text (GSAP)
-- **Dashboard mockup built in pure HTML/CSS** — stat cards with animated counters and a growing bar chart
-- **Logo marquee** with edge fade
-- **Scroll reveals** on every section (GSAP ScrollTrigger)
-- **Phone mockup** with parallax scroll movement and a progress ring
-- **Pricing tiers** with a highlighted popular plan
-- Fully **responsive** (desktop → mobile), semantic HTML, ARIA labels on visual mockups
-- **Graceful fallback**: if GSAP fails to load or the user prefers reduced motion, all content is shown statically with final counter/chart values
+- **Animated voice orb** — layered pulsing rings + GSAP waveform timeline — beside a **typed chat mockup** (Arabic + English conversation, staggered bubbles, looping)
+- **"JARVIS at work" activity dashboard** built in HTML/CSS: animated counters (tasks completed, hours saved, % handled solo), growing bar chart, staggered activity-feed rows, and a **usage/credits panel** (SVG ring progress + usage bars filling on scroll)
+- **Blink-style micro-interactions**: magnetic hover buttons, cursor-following spotlight + gradient-border glow on cards, scrubbed parallax between orb card and dashboard, varied-easing scroll reveals (`back.out` cards, `power3/power4` copy)
+- **Trust-building content depth**: proof strip with specific numbers, 3-step "how it works", a case study with measured results (11.4 hrs saved/lead/week, 90 days), 5 named testimonials with a metric each, a research section with animated survey bars, and an objection-handling FAQ accordion
+- **Book-a-demo form** that POSTs to the .NET backend (`/api/demo-requests`) with validation, success reference ID, and a graceful prefilled-email fallback when the API is offline (e.g. GitHub Pages)
+- **Logo marquee**, phone mockup with parallax, pricing tiers (Personal / Pro / Team)
+- Fully **responsive** (desktop → mobile), semantic HTML, ARIA labels, `prefers-reduced-motion` respected everywhere (static chat, no magnetic/spotlight, instant bars)
+- **Graceful fallback**: if GSAP fails to load, all content shows statically with final counter/chart values
+- **Live API data**: on `localhost` the activity counters/chart load from the backend API (demo auto-login); on GitHub Pages the page uses built-in demo numbers with no errors
+- **REST API backend** (`backend/NexaFlow.Api/`, folder name kept from the original repo): ASP.NET Core Web API (.NET 8) — controllers, dependency injection, auth with HMAC-signed tokens, metrics, spaces, persistent alert rules and demo-request leads
 
 ## Tech stack
 
@@ -30,47 +33,85 @@ Full page: ![Full page](screenshots/desktop-full.png)
 - Vanilla JavaScript
 - [GSAP 3](https://gsap.com/) + ScrollTrigger (loaded from CDN)
 - Inter font (Google Fonts)
+- Hand-authored SVG assets (orb logo, favicon, OG cover, case-study / research / demo visuals — no stock dependency)
+- ASP.NET Core Web API (.NET 8) for the backend — **zero external NuGet packages**, only the shared framework
+- JSON file data layer (`backend/NexaFlow.Api/Data/db.json`) behind a `DataStore` service, ready to swap for EF Core + PostgreSQL/SQL Server
 
-No build step and no framework — open it and it runs.
+No front-end build step — open it and it runs. The backend needs the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ## Run locally
 
-Option 1 — Python (no install):
+**Front-end only** (page with demo numbers, form falls back to email):
 
 ```bash
 cd nexaflow-animated-landing
-python3 -m http.server 5173
+npm start                  # python3 -m http.server 5173
 # open http://localhost:5173
 ```
 
-Option 2 — npm:
+**Full-stack** (activity numbers + demo form served by the API):
 
 ```bash
-npm start          # same Python server via package.json
-# or
-npm run serve      # npx serve
+npm run api                # terminal 1: dotnet run --project backend/NexaFlow.Api (API at http://localhost:4000)
+npm start                  # terminal 2: page at http://localhost:5173
+# or both together:
+npm run dev
+```
+
+Demo login for the API (public demo credentials, see `backend/README.md`):
+
+```
+Email:    demo@jarvis.ai
+Password: demo1234
 ```
 
 > An internet connection is needed for the GSAP CDN and Google Fonts. Without it, the page still renders fully, just without animation.
 
+## Backend API
+
+| Method | Path | Auth | Description |
+|---|---|---|---|
+| GET | `/api/health` | — | Service status |
+| POST | `/api/auth/login` | — | Returns a signed Bearer token |
+| GET | `/api/metrics/overview` | Bearer | Tasks completed, hours saved, % handled solo |
+| GET | `/api/metrics/growth` | Bearer | 12-week activity series |
+| GET | `/api/workspaces` | Bearer | Spaces (personal / office / home) |
+| GET/POST | `/api/alerts` | Bearer | List / create alert rules (persisted) |
+| POST | `/api/demo-requests` | — | Book-a-demo lead (validated, persisted, 201 + id) |
+| GET | `/api/demo-requests` | Bearer | List demo requests |
+
+Full docs, curl examples and the production scaling path (EF Core + PostgreSQL/SQL Server, ASP.NET Identity/JWT, calendar/WhatsApp/smart-home integrations, LLM orchestration with approval guardrails): [`backend/README.md`](backend/README.md).
+
 ## Project structure
 
 ```
-nexaflow-animated-landing/
+nexaflow-animated-landing/   # folder/repo name kept; product is JARVIS
 ├── index.html            # semantic markup, links CSS/JS/assets
 ├── css/
-│   └── style.css         # design system + layout + responsive rules
+│   └── style.css         # design system + layout + responsive + micro-interactions
 ├── js/
-│   └── main.js           # GSAP animations: headline, counters, chart, reveals, parallax
+│   └── main.js           # GSAP animations, typed chat, FAQ, demo form, live API data
 ├── assets/
-│   ├── favicon.svg       # browser tab icon
-│   ├── logo.svg          # NexaFlow logo mark
-│   └── og-cover.svg      # social share cover (1200×630)
+│   ├── favicon.svg       # orb browser tab icon
+│   ├── logo.svg          # JARVIS orb logo mark
+│   ├── og-cover.svg      # social share cover (1200×630)
+│   ├── case-study-visual.svg  # case-study results dashboard visual
+│   ├── research-visual.svg    # research report chart visual
+│   └── demo-visual.svg        # book-a-demo calendar visual
 ├── screenshots/
 │   ├── desktop-hero.png  # 1440×1000
 │   ├── desktop-full.png  # full page
 │   └── mobile-hero.png   # 390×844
-├── package.json          # start/serve scripts
+├── backend/              # ASP.NET Core Web API (.NET 8)
+│   ├── README.md         # API docs + curl examples
+│   └── NexaFlow.Api/     # project folder name kept; namespaces are Jarvis.Api
+│       ├── Program.cs    # host, DI, CORS, request logging, JSON 404
+│       ├── Controllers/  # Health, Auth, Metrics, Workspaces, Alerts, DemoRequests
+│       ├── Models/       # Database, User, Workspace, Metrics, Alert, DemoRequest, DTOs
+│       ├── Services/     # AuthService (HMAC tokens), DataStore, RequireAuth
+│       ├── Data/db.json  # seeded demo data
+│       └── appsettings.json # Urls localhost:4000, demo signing key
+├── package.json          # start / api / dev scripts
 └── README.md
 ```
 
