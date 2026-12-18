@@ -22,7 +22,7 @@ var JARVIS_API_BASE = (function () {
     return 'http://localhost:4000';
   }
   if (host === 'elsaeed2005.github.io') {
-    return 'https://jarvis-api.onrender.com'; /* <-- CHANGE THIS after Render deploy */
+    return 'https://mohamedjarvisapi.somee.com'; /* <-- CHANGE THIS after Render deploy */
   }
   return '';
 })();
