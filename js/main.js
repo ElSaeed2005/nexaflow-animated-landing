@@ -486,3 +486,248 @@
     });
   }
 })();
+
+/* ============================================================
+   Multi-page: mobile menu, login, dashboard, contact
+   ============================================================ */
+(function () {
+  'use strict';
+  var API = (window.location.hostname === 'localhost' ||
+             window.location.hostname === '127.0.0.1' ||
+             window.location.hostname === '')
+    ? 'http://localhost:4000' : '';
+
+  function apiFetch(path, options, timeoutMs) {
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs || 3500) : null;
+    var opts = Object.assign({}, options || {});
+    if (controller) opts.signal = controller.signal;
+    return fetch(API + path, opts).then(function (res) {
+      if (timer) clearTimeout(timer);
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        if (!res.ok) throw new Error(body.error || ('API ' + res.status));
+        return body;
+      });
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  /* ---------- mobile menu ---------- */
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = document.getElementById('nav-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? '✕' : '☰';
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = '☰';
+      });
+    });
+  }
+
+  /* ---------- login -> dashboard ---------- */
+  var loginForm = document.getElementById('login-form');
+  if (loginForm) {
+    var loginStatus = document.getElementById('login-status');
+    loginForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var email = loginForm.email.value.trim();
+      var password = loginForm.password.value;
+      var btn = loginForm.querySelector('.demo-submit');
+      btn.disabled = true; btn.textContent = 'Logging in…';
+      loginStatus.className = 'form-status'; loginStatus.textContent = '';
+      apiFetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, password: password })
+      }).then(function (body) {
+        try {
+          sessionStorage.setItem('jarvis-token', body.token);
+          sessionStorage.setItem('jarvis-user', JSON.stringify(body.user || {}));
+        } catch (e) { /* storage unavailable; dashboard falls back */ }
+        loginStatus.className = 'form-status success';
+        loginStatus.textContent = '✅ Welcome back — opening your dashboard…';
+        setTimeout(function () { window.location.href = 'dashboard.html'; }, 500);
+      }).catch(function (err) {
+        btn.disabled = false; btn.textContent = 'Log in';
+        loginStatus.className = 'form-status error';
+        loginStatus.innerHTML = 'Could not log in (' + err.message + '). ' +
+          'Make sure the local API is running (<code>npm run api</code>) and use the demo credentials below — ' +
+          'or <a href="dashboard.html">open the dashboard with sample data</a>.';
+      });
+    });
+  }
+
+  /* ---------- contact form -> demo-requests endpoint ---------- */
+  var contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    var contactStatus = document.getElementById('contact-status');
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var data = {
+        name: contactForm.name.value.trim(),
+        email: contactForm.email.value.trim(),
+        company: contactForm.company.value.trim() || 'Contact form',
+        monthlyOrders: 'under-1000',
+        message: '[Contact] ' + contactForm.message.value.trim()
+      };
+      var valid = data.name.length >= 2 &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) &&
+        contactForm.message.value.trim().length >= 2;
+      if (!valid) {
+        contactStatus.className = 'form-status error';
+        contactStatus.textContent = 'Please add your name, a valid email and a short message.';
+        return;
+      }
+      var btn = contactForm.querySelector('.demo-submit');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      apiFetch('/api/demo-requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (body) {
+        var ref = body.demoRequest && body.demoRequest.id
+          ? ' Your reference is <strong>' + body.demoRequest.id + '</strong>.' : '';
+        contactStatus.className = 'form-status success';
+        contactStatus.innerHTML = '✅ Message received — we reply within one business day.' + ref;
+        contactForm.reset();
+      }).catch(function () {
+        var subject = encodeURIComponent('JARVIS contact — ' + data.name);
+        var text = encodeURIComponent(data.message + '\n\nFrom: ' + data.name + ' <' + data.email + '>');
+        contactStatus.className = 'form-status error';
+        contactStatus.innerHTML = 'The live API is offline on this public demo: ' +
+          '<a href="mailto:hello@jarvis.ai?subject=' + subject + '&body=' + text + '">send it by email instead</a>.';
+      }).then(function () {
+        btn.disabled = false; btn.textContent = 'Send message';
+      });
+    });
+  }
+
+  /* ---------- dashboard: live data, alerts, spaces, logout ---------- */
+  var alertForm = document.getElementById('alert-form');
+  if (alertForm) {
+    var token = null;
+    try { token = sessionStorage.getItem('jarvis-token'); } catch (e) { token = null; }
+    var notice = document.getElementById('auth-notice');
+    var apiState = document.getElementById('api-state');
+    var alertList = document.getElementById('alert-list');
+    var alertStatus = document.getElementById('alert-status');
+    if (!token && notice) notice.hidden = false;
+
+    function authHeaders() {
+      return token ? { Authorization: 'Bearer ' + token } : {};
+    }
+    function renderAlerts(alerts) {
+      if (!alertList || !alerts || !alerts.length) return;
+      alertList.innerHTML = '';
+      alerts.slice().reverse().forEach(function (a) {
+        var li = document.createElement('li');
+        var strong = document.createElement('strong');
+        strong.textContent = a.message;
+        var span = document.createElement('span');
+        span.textContent = (a.type || 'alert') + ' · ' + (a.channel || 'whatsapp') +
+          (a.enabled === false ? ' · paused' : ' · active');
+        li.appendChild(strong); li.appendChild(span);
+        alertList.appendChild(li);
+      });
+    }
+    function renderSpaces(spaces) {
+      var grid = document.getElementById('spaces-grid');
+      if (!grid || !spaces || !spaces.length) return;
+      grid.innerHTML = '';
+      spaces.forEach(function (s) {
+        var card = document.createElement('article');
+        card.className = 'card';
+        var icon = document.createElement('div');
+        icon.className = 'icon'; icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = s.id === 'ws_home' ? '🏠' : (s.id === 'ws_office' ? '🏢' : '👤');
+        var h = document.createElement('h3'); h.textContent = s.name;
+        var p = document.createElement('p');
+        p.textContent = (s.plan || 'pro') + ' plan · ' + (s.timezone || 'Africa/Cairo') +
+          ' · ' + (s.members || 1) + ' member' + ((s.members || 1) === 1 ? '' : 's');
+        card.appendChild(icon); card.appendChild(h); card.appendChild(p);
+        grid.appendChild(card);
+      });
+    }
+
+    if (token) {
+      Promise.all([
+        apiFetch('/api/alerts', { headers: authHeaders() }, 2500),
+        apiFetch('/api/workspaces', { headers: authHeaders() }, 2500)
+      ]).then(function (results) {
+        renderAlerts(results[0].alerts);
+        renderSpaces(results[1].workspaces);
+        if (apiState) apiState.textContent = 'Live · API';
+        if (notice) notice.hidden = true;
+      }).catch(function () {
+        if (notice) notice.hidden = false;
+      });
+    }
+
+    alertForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var payload = {
+        message: alertForm.message.value.trim(),
+        type: alertForm.type.value,
+        channel: alertForm.channel.value,
+        threshold: Number(alertForm.threshold.value) || 0
+      };
+      if (payload.message.length < 3) {
+        alertStatus.className = 'form-status error';
+        alertStatus.textContent = 'Give the alert a short message first.';
+        return;
+      }
+      var btn = alertForm.querySelector('.demo-submit');
+      btn.disabled = true; btn.textContent = 'Creating…';
+      function localAdd(note) {
+        renderAlerts([{ message: payload.message, type: payload.type, channel: payload.channel, enabled: true }]
+          .concat(Array.prototype.map.call(alertList.querySelectorAll('li'), function (li) {
+            return { message: li.querySelector('strong').textContent,
+                     type: li.querySelector('span').textContent, channel: '', enabled: true };
+          })));
+        alertStatus.className = 'form-status success';
+        alertStatus.textContent = note;
+        alertForm.reset();
+      }
+      if (!token) {
+        localAdd('✅ Alert added to this view. Log in with the demo account to save it to the API.');
+        btn.disabled = false; btn.textContent = 'Create alert';
+        return;
+      }
+      apiFetch('/api/alerts', {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+        body: JSON.stringify(payload)
+      }).then(function () {
+        return apiFetch('/api/alerts', { headers: authHeaders() }, 2500);
+      }).then(function (body) {
+        renderAlerts(body.alerts);
+        alertStatus.className = 'form-status success';
+        alertStatus.textContent = '✅ Alert created and saved to the API.';
+        alertForm.reset();
+      }).catch(function (err) {
+        localAdd('Alert added to this view (API said: ' + err.message + ').');
+      }).then(function () {
+        btn.disabled = false; btn.textContent = 'Create alert';
+      });
+    });
+
+    var logout = document.getElementById('logout-btn');
+    if (logout) {
+      logout.addEventListener('click', function () {
+        try {
+          sessionStorage.removeItem('jarvis-token');
+          sessionStorage.removeItem('jarvis-user');
+        } catch (e) { /* ignore */ }
+        window.location.href = 'login.html';
+      });
+    }
+  }
+})();
