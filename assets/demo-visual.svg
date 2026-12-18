@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Illustrative book-a-demo calendar and video call">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1233"/><stop offset="1" stop-color="#0a0a18"/>
+    </linearGradient>
+    <linearGradient id="cta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#00d4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1080" cy="110" r="250" fill="#ff5ca8" opacity=".14"/>
+  <circle cx="80" cy="700" r="230" fill="#2ee6a8" opacity=".10"/>
+  <!-- calendar card -->
+  <rect x="80" y="90" width="560" height="620" rx="28" fill="#10101f" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x="80" y="90" width="560" height="96" rx="28" fill="url(#cta)"/>
+  <rect x="80" y="150" width="560" height="36" fill="url(#cta)"/>
+  <text x="130" y="152" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="900" fill="#ffffff">Book your demo</text>
+  <text x="130" y="240" font-family="Inter,Arial,sans-serif" font-size="21" fill="#a7a7c3">30 minutes · your data, your questions</text>
+  <g font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">
+    <!-- day pills -->
+    <g fill="#ffffff" opacity=".07"><rect x="130" y="282" width="100" height="76" rx="18"/><rect x="246" y="282" width="100" height="76" rx="18"/><rect x="462" y="282" width="100" height="76" rx="18"/></g>
+    <rect x="354" y="282" width="100" height="76" rx="18" fill="#2ee6a8"/>
+    <text x="180" y="316" fill="#a7a7c3">Mon</text><text x="180" y="346" fill="#f4f4fb">14</text>
+    <text x="296" y="316" fill="#a7a7c3">Tue</text><text x="296" y="346" fill="#f4f4fb">15</text>
+    <text x="404" y="316" fill="#07251a">Wed</text><text x="404" y="346" fill="#07251a">16</text>
+    <text x="512" y="316" fill="#a7a7c3">Thu</text><text x="512" y="346" fill="#f4f4fb">17</text>
+    <!-- time pills -->
+    <g fill="#ffffff" opacity=".07"><rect x="130" y="392" width="128" height="58" rx="29"/><rect x="430" y="392" width="128" height="58" rx="29"/><rect x="130" y="470" width="128" height="58" rx="29"/><rect x="430" y="470" width="128" height="58" rx="29"/></g>
+    <rect x="280" y="392" width="128" height="58" rx="29" fill="url(#cta)"/>
+    <rect x="280" y="470" width="128" height="58" rx="29" fill="#ffffff" opacity=".07"/>
+    <text x="194" y="430" fill="#f4f4fb">10:00</text><text x="344" y="430" fill="#ffffff">11:30</text><text x="494" y="430" fill="#f4f4fb">13:00</text>
+    <text x="194" y="508" fill="#f4f4fb">14:30</text><text x="344" y="508" fill="#f4f4fb">16:00</text><text x="494" y="508" fill="#f4f4fb">17:30</text>
+  </g>
+  <rect x="130" y="580" width="460" height="72" rx="36" fill="url(#cta)"/>
+  <text x="360" y="627" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="800" fill="#ffffff">Confirm demo →</text>
+  <!-- video call card -->
+  <rect x="700" y="90" width="420" height="400" rx="28" fill="#14142a" stroke="#ffffff" stroke-opacity=".12"/>
+  <circle cx="910" cy="250" r="86" fill="#7c5cff" opacity=".35"/>
+  <circle cx="910" cy="222" r="38" fill="#f4f4fb"/>
+  <path d="M838 332 a72 52 0 0 1 144 0 Z" fill="#f4f4fb"/>
+  <rect x="740" y="408" width="340" height="44" rx="22" fill="#ffffff" opacity=".07"/>
+  <circle cx="772" cy="430" r="9" fill="#2ee6a8"/>
+  <text x="796" y="438" font-family="Inter,Arial,sans-serif" font-size="19" fill="#f4f4fb">Product specialist · live walkthrough</text>
+  <!-- checklist card -->
+  <rect x="700" y="526" width="420" height="184" rx="28" fill="#10101f" stroke="#ffffff" stroke-opacity=".12"/>
+  <g font-family="Inter,Arial,sans-serif" font-size="21" fill="#f4f4fb">
+    <text x="748" y="584"><tspan fill="#2ee6a8" font-weight="900">✓</tspan>  Connect your calendar live</text>
+    <text x="748" y="632"><tspan fill="#2ee6a8" font-weight="900">✓</tspan>  Watch a day get handled</text>
+    <text x="748" y="680"><tspan fill="#2ee6a8" font-weight="900">✓</tspan>  Leave with a 30-day plan</text>
+  </g>
+</svg>

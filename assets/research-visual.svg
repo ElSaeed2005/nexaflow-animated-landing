@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Illustrative research chart on time and attention">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a33"/><stop offset="1" stop-color="#0a0a18"/>
+    </linearGradient>
+    <linearGradient id="bar1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#00d4ff"/>
+    </linearGradient>
+    <linearGradient id="bar2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00d4ff"/><stop offset="1" stop-color="#2ee6a8"/>
+    </linearGradient>
+    <linearGradient id="bar3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5ca8"/><stop offset="1" stop-color="#ffb84d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="110" cy="90" r="250" fill="#00d4ff" opacity=".13"/>
+  <circle cx="1110" cy="720" r="270" fill="#7c5cff" opacity=".18"/>
+  <rect x="70" y="70" width="1060" height="660" rx="28" fill="#10101f" stroke="#ffffff" stroke-opacity=".12"/>
+  <text x="120" y="150" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="900" fill="#f4f4fb">2026 Time &amp; Attention Report</text>
+  <text x="120" y="192" font-family="Inter,Arial,sans-serif" font-size="20" fill="#a7a7c3">Survey of 2,140 founders, executives &amp; team leads · Nov 2026</text>
+  <!-- bars -->
+  <g font-family="Inter,Arial,sans-serif">
+    <text x="120" y="272" font-size="21" font-weight="700" fill="#f4f4fb">Spend 5+ hrs/week scheduling &amp; chasing</text>
+    <rect x="120" y="290" width="760" height="42" rx="21" fill="#ffffff" opacity=".07"/>
+    <rect x="120" y="290" width="616" height="42" rx="21" fill="url(#bar1)"/>
+    <text x="910" y="322" font-size="30" font-weight="900" fill="#00d4ff">81%</text>
+
+    <text x="120" y="392" font-size="21" font-weight="700" fill="#f4f4fb">Would delegate inbox triage to AI</text>
+    <rect x="120" y="410" width="760" height="42" rx="21" fill="#ffffff" opacity=".07"/>
+    <rect x="120" y="410" width="555" height="42" rx="21" fill="url(#bar3)"/>
+    <text x="910" y="442" font-size="30" font-weight="900" fill="#ffb84d">73%</text>
+
+    <text x="120" y="512" font-size="21" font-weight="700" fill="#f4f4fb">Prefer voice over typing for quick tasks</text>
+    <rect x="120" y="530" width="760" height="42" rx="21" fill="#ffffff" opacity=".07"/>
+    <rect x="120" y="530" width="502" height="42" rx="21" fill="url(#bar2)"/>
+    <text x="910" y="562" font-size="30" font-weight="900" fill="#2ee6a8">66%</text>
+  </g>
+  <!-- abstract respondents -->
+  <g>
+    <circle cx="170" cy="660" r="26" fill="#7c5cff"/><circle cx="170" cy="650" r="10" fill="#f4f4fb"/><path d="M148 682 a22 16 0 0 1 44 0 Z" fill="#f4f4fb"/>
+    <circle cx="245" cy="660" r="26" fill="#00d4ff"/><circle cx="245" cy="650" r="10" fill="#0a0a18"/><path d="M223 682 a22 16 0 0 1 44 0 Z" fill="#0a0a18"/>
+    <circle cx="320" cy="660" r="26" fill="#ff5ca8"/><circle cx="320" cy="650" r="10" fill="#f4f4fb"/><path d="M298 682 a22 16 0 0 1 44 0 Z" fill="#f4f4fb"/>
+    <circle cx="395" cy="660" r="26" fill="#2ee6a8"/><circle cx="395" cy="650" r="10" fill="#07251a"/><path d="M373 682 a22 16 0 0 1 44 0 Z" fill="#07251a"/>
+    <text x="445" y="670" font-family="Inter,Arial,sans-serif" font-size="20" fill="#a7a7c3">Founders, executives &amp; team leads across MENA, EU and US</text>
+  </g>
+</svg>
