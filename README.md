@@ -1,16 +1,35 @@
-# JARVIS — AI Chief of Staff Landing Page + ASP.NET Core API Backend
+# JARVIS — Multi-Page AI Assistant Website + ASP.NET Core API Backend
 
-A dark, premium **animated landing page concept** for **JARVIS**, a fictional AI assistant that answers, schedules, writes, reminds and automates — built as a **full-stack portfolio project**: a GSAP-animated front-end with a voice orb, typed chat mockup, case study, testimonials, research stats, FAQ and a working book-a-demo form, plus a real ASP.NET Core Web API backend (.NET 8, zero external NuGet packages) that serves the activity metrics behind token auth and captures demo requests.
+A dark, premium **multi-page website concept** for **JARVIS**, a fictional AI assistant that answers, schedules, writes, reminds and automates — built as a **full-stack portfolio project**: eight GSAP-animated pages (home, features, pricing, demo, login, dashboard, about, contact) sharing one design system, plus a real ASP.NET Core Web API backend (.NET 8, zero external NuGet packages) that serves activity metrics behind token auth, captures demo/contact leads and stores alert rules.
 
 > **Portfolio concept.** JARVIS here is a fictional product created for this project — **not affiliated with Marvel or Disney**. All metrics, the case study, testimonials, research figures, prices and brand names on the page are illustrative. Designed & built by **Mohamed Esmail · Front-End & Motion Designer**.
 
 ## Screenshots
 
-| Desktop hero | Mobile hero |
+| Home | Dashboard (usage) |
 |---|---|
-| ![Desktop hero](screenshots/desktop-hero.png) | ![Mobile hero](screenshots/mobile-hero.png) |
+| ![Desktop hero](screenshots/desktop-hero.png) | ![Dashboard](screenshots/dashboard.png) |
 
-Full page: ![Full page](screenshots/desktop-full.png)
+| Pricing | Mobile home |
+|---|---|
+| ![Pricing](screenshots/pricing.png) | ![Mobile hero](screenshots/mobile-hero.png) |
+
+Full home page: ![Full page](screenshots/desktop-full.png)
+
+## Pages
+
+| Page | What it does |
+|---|---|
+| `index.html` | Home — hero voice orb + typed chat, proof strip, how it works, features preview, case study, pricing teaser |
+| `features.html` | Full capability deep-dive (voice, calendar, drafting, smart office, research, Arabic/English) with mini chat demos |
+| `pricing.html` | Pricing tiers, full comparison table, pricing FAQ |
+| `demo.html` | Book-a-demo form posting to the .NET `/api/demo-requests` endpoint (email fallback offline) |
+| `login.html` | Demo login against `/api/auth/login`; token in `sessionStorage`, redirects to dashboard |
+| `dashboard.html` | Blink-style settings/usage app: sidebar, credits ring + usage bars, usage-trends chart, activity log table, alerts list + create-alert form (`/api/alerts`), spaces (`/api/workspaces`); sample-data fallback when logged out/offline |
+| `about.html` | Mission, values, timeline, illustrative team |
+| `contact.html` | Contact cards + form posting to the API (email fallback offline) |
+
+Shared header/footer with active-link state and a mobile menu on every page.
 
 ## Features
 
@@ -41,7 +60,7 @@ No front-end build step — open it and it runs. The backend needs the [.NET 8 S
 
 ## Run locally
 
-**Front-end only** (page with demo numbers, form falls back to email):
+**Front-end only** (pages with demo numbers, forms fall back to email):
 
 ```bash
 cd nexaflow-animated-landing
@@ -53,7 +72,7 @@ npm start                  # python3 -m http.server 5173
 
 ```bash
 npm run api                # terminal 1: dotnet run --project backend/NexaFlow.Api (API at http://localhost:4000)
-npm start                  # terminal 2: page at http://localhost:5173
+npm start                  # terminal 2: site at http://localhost:5173 (try /login.html -> /dashboard.html)
 # or both together:
 npm run dev
 ```
@@ -86,7 +105,14 @@ Full docs, curl examples and the production scaling path (EF Core + PostgreSQL/S
 
 ```
 nexaflow-animated-landing/   # folder/repo name kept; product is JARVIS
-├── index.html            # semantic markup, links CSS/JS/assets
+├── index.html            # home page
+├── features.html         # capability deep-dive with mini demos
+├── pricing.html          # tiers + comparison table + pricing FAQ
+├── demo.html             # book-a-demo form -> .NET API
+├── login.html            # demo login -> dashboard
+├── dashboard.html        # usage/credits app page (sidebar, alerts, spaces)
+├── about.html            # mission, timeline, team
+├── contact.html          # contact cards + form
 ├── css/
 │   └── style.css         # design system + layout + responsive + micro-interactions
 ├── js/
@@ -99,9 +125,11 @@ nexaflow-animated-landing/   # folder/repo name kept; product is JARVIS
 │   ├── research-visual.svg    # research report chart visual
 │   └── demo-visual.svg        # book-a-demo calendar visual
 ├── screenshots/
-│   ├── desktop-hero.png  # 1440×1000
-│   ├── desktop-full.png  # full page
-│   └── mobile-hero.png   # 390×844
+│   ├── desktop-hero.png  # home, 1440×1000
+│   ├── desktop-full.png  # home full page
+│   ├── dashboard.png     # dashboard usage page
+│   ├── pricing.png       # pricing page
+│   └── mobile-hero.png   # home, 390×844
 ├── backend/              # ASP.NET Core Web API (.NET 8)
 │   ├── README.md         # API docs + curl examples
 │   └── NexaFlow.Api/     # project folder name kept; namespaces are Jarvis.Api
