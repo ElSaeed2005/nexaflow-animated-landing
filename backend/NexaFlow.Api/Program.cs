@@ -2,21 +2,35 @@ using System.Diagnostics;
 using Jarvis.Api.Services;
 
 // JARVIS API — ASP.NET Core Web API (.NET 8), no external NuGet packages.
-// Run:  dotnet run --project backend/Jarvis.Api
-// URL:  http://localhost:4000 (appsettings.json "Urls")
+// Run locally:  dotnet run --project backend/NexaFlow.Api
+// Local URL:    http://localhost:4000 (appsettings.json "Urls")
+// On Render:    the platform sets PORT (usually 10000); we bind 0.0.0.0:$PORT,
+//               which overrides the localhost URL in appsettings.json.
 
 var builder = WebApplication.CreateBuilder(args);
+
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrWhiteSpace(port))
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
 
 builder.Services.AddControllers();
 builder.Services.AddSingleton<DataStore>();
 builder.Services.AddSingleton<AuthService>();
 
-// Demo CORS: the landing page runs on another local port (5173).
-// Production should allow only the real front-end origin.
+// CORS: the public front-end lives on GitHub Pages; locally it runs on
+// another port (e.g. 5173), so any localhost/127.0.0.1 origin is allowed too.
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("demo", policy => policy
-        .AllowAnyOrigin()
+        .SetIsOriginAllowed(origin =>
+        {
+            if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri)) return false;
+            return uri.Host is "localhost" or "127.0.0.1"
+                || string.Equals(origin, "https://elsaeed2005.github.io",
+                       StringComparison.OrdinalIgnoreCase);
+        })
         .AllowAnyMethod()
         .AllowAnyHeader());
 });
