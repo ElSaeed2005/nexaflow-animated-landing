@@ -5,9 +5,27 @@
    - animated counters + growing bar chart
    - floating dashboard, phone parallax, logo marquee content
    - activity numbers come from the JARVIS API (backend/)
-     when it is running locally; otherwise the built-in demo
+     when it is reachable; otherwise the built-in demo
      numbers are used, so the GitHub Pages version just works.
    ============================================================ */
+
+/* ---------- API base URL (single place to configure) ----------
+   Local dev  -> http://localhost:4000   (dotnet run / npm run api)
+   GitHub Pages -> the Render-hosted API.
+   >>> AFTER DEPLOYING ON RENDER, CHANGE THE NEXT LINE to the real
+   >>> service URL shown in the Render dashboard, e.g.
+   >>> 'https://jarvis-api-xxxx.onrender.com' (no trailing slash).
+   If the API is unreachable every caller falls back to demo data. */
+var JARVIS_API_BASE = (function () {
+  var host = window.location.hostname;
+  if (host === 'localhost' || host === '127.0.0.1' || host === '') {
+    return 'http://localhost:4000';
+  }
+  if (host === 'elsaeed2005.github.io') {
+    return 'https://jarvis-api.onrender.com'; /* <-- CHANGE THIS after Render deploy */
+  }
+  return '';
+})();
 
 (function () {
   'use strict';
@@ -22,19 +40,17 @@
   };
 
   /**
-   * Try to load live numbers from the local backend.
-   * Only attempted on localhost, so the public GitHub Pages copy
-   * never fires a doomed request or logs console errors.
+   * Try to load live numbers from the backend (local or Render).
+   * Short timeout: animations init right after this settles, and the
+   * demo numbers are used if the API is asleep/unreachable.
    * Demo auto-login is for this portfolio demo only.
    */
   function fetchLiveData() {
-    var host = window.location.hostname;
-    var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '';
-    if (!isLocal || typeof fetch === 'undefined') return Promise.resolve();
+    if (!JARVIS_API_BASE || typeof fetch === 'undefined') return Promise.resolve();
 
-    var API = 'http://localhost:4000';
+    var API = JARVIS_API_BASE;
     var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, 700) : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 2500) : null;
     var opts = controller ? { signal: controller.signal } : {};
 
     function json(res) {
@@ -198,13 +214,10 @@
       button.textContent = 'Sending…';
       setStatus('', '');
 
-      var host = window.location.hostname;
-      var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '';
-      var endpoint = isLocal
-        ? 'http://localhost:4000/api/demo-requests'
-        : '/api/demo-requests';
+      var endpoint = JARVIS_API_BASE + '/api/demo-requests';
       var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = controller ? setTimeout(function () { controller.abort(); }, 3500) : null;
+      /* 60s: Render free tier cold-starts after idle and can take ~50s. */
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 60000) : null;
 
       fetch(endpoint, {
         method: 'POST',
@@ -492,14 +505,11 @@
    ============================================================ */
 (function () {
   'use strict';
-  var API = (window.location.hostname === 'localhost' ||
-             window.location.hostname === '127.0.0.1' ||
-             window.location.hostname === '')
-    ? 'http://localhost:4000' : '';
+  var API = JARVIS_API_BASE; /* configured once at the top of this file */
 
   function apiFetch(path, options, timeoutMs) {
     var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs || 3500) : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs || 60000 /* Render free cold start can take ~50s */) : null;
     var opts = Object.assign({}, options || {});
     if (controller) opts.signal = controller.signal;
     return fetch(API + path, opts).then(function (res) {
@@ -659,8 +669,8 @@
 
     if (token) {
       Promise.all([
-        apiFetch('/api/alerts', { headers: authHeaders() }, 2500),
-        apiFetch('/api/workspaces', { headers: authHeaders() }, 2500)
+        apiFetch('/api/alerts', { headers: authHeaders() }, 60000),
+        apiFetch('/api/workspaces', { headers: authHeaders() }, 60000)
       ]).then(function (results) {
         renderAlerts(results[0].alerts);
         renderSpaces(results[1].workspaces);
@@ -706,7 +716,7 @@
         headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
         body: JSON.stringify(payload)
       }).then(function () {
-        return apiFetch('/api/alerts', { headers: authHeaders() }, 2500);
+        return apiFetch('/api/alerts', { headers: authHeaders() }, 60000);
       }).then(function (body) {
         renderAlerts(body.alerts);
         alertStatus.className = 'form-status success';
