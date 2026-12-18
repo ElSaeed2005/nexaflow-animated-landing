@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaFlow — Analytics that move as fast as your team</title>
+  <meta name="description" content="NexaFlow turns raw product data into live dashboards your whole team understands. Portfolio concept: animated SaaS landing page by Mohamed Esmail.">
+  <meta property="og:title" content="NexaFlow — Animated SaaS Landing Page">
+  <meta property="og:description" content="Animated landing page concept with GSAP scroll animations, live dashboard mockup and pricing. Designed & built by Mohamed Esmail.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="glow glow-1" aria-hidden="true"></div>
+  <div class="glow glow-2" aria-hidden="true"></div>
+  <div class="glow glow-3" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="logo" href="#" aria-label="NexaFlow home">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      <span>Nexa<em>Flow</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#product">Product</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn btn-nav" href="#pricing">Start free</a>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <p class="badge reveal"><span class="badge-dot"></span> Portfolio concept · Animated landing page</p>
+      <h1 id="headline">Analytics that move as fast as your team</h1>
+      <p class="sub reveal">NexaFlow turns raw product data into live dashboards your whole team actually understands — no spreadsheets, no waiting, no guesswork.</p>
+      <div class="cta reveal">
+        <a class="btn" href="#pricing">Start free trial</a>
+        <a class="btn btn-ghost" href="#product">Watch it in action</a>
+      </div>
+
+      <!-- Dashboard mockup built in HTML/CSS -->
+      <div class="dashboard reveal" id="dashboard" role="img" aria-label="NexaFlow dashboard preview showing revenue, active users and a growth chart">
+        <div class="dash-head">
+          <div class="dots" aria-hidden="true"><i class="d-red"></i><i class="d-amber"></i><i class="d-green"></i></div>
+          <span class="dash-url">app.nexaflow.io/dashboard</span>
+          <span class="dash-live"><span class="badge-dot"></span> Live</span>
+        </div>
+        <div class="stats">
+          <article class="stat">
+            <strong>$<span class="count" data-to="128">0</span>K</strong>
+            <p>Revenue this month <em>+24%</em></p>
+          </article>
+          <article class="stat">
+            <strong><span class="count" data-to="48210">0</span></strong>
+            <p>Active users <em>+18%</em></p>
+          </article>
+          <article class="stat">
+            <strong><span class="count" data-to="96">0</span>%</strong>
+            <p>Retention rate <em>+6%</em></p>
+          </article>
+        </div>
+        <div class="chart">
+          <div class="chart-head"><span>Growth overview</span><span>Last 12 weeks</span></div>
+          <div class="bars" id="bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section" id="features">
+      <h2 class="reveal">Everything you need to grow, in one place</h2>
+      <p class="lead reveal">Built for startups and product teams who want answers in seconds, not reports next week.</p>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>Real-time dashboards</h3>
+          <p>Metrics update the moment events happen, so decisions are based on now — not yesterday's export.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">🎯</div>
+          <h3>Funnels that explain</h3>
+          <p>See exactly where users drop off and why, with automatic insights written in plain language.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">🔔</div>
+          <h3>Smart alerts</h3>
+          <p>Get notified in Slack or WhatsApp when revenue spikes, churn risks rise, or a campaign takes off.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">🧩</div>
+          <h3>60+ integrations</h3>
+          <p>Stripe, Shopify, Meta Ads, Google Analytics and more — connected in minutes, no engineers needed.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">👥</div>
+          <h3>Team workspaces</h3>
+          <p>Marketing, product and founders each get their own view of the same trusted numbers.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">🔒</div>
+          <h3>Privacy first</h3>
+          <p>GDPR-ready, encrypted end to end, and your data is never sold or used to train models.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PRODUCT / PHONE ================= -->
+    <section class="section" id="product">
+      <div class="split">
+        <div>
+          <h2 class="reveal">Your business, in your pocket</h2>
+          <p class="lead reveal">Check revenue between meetings, approve campaigns from the taxi, and never wonder how today is going again.</p>
+          <ul class="checks">
+            <li class="reveal"><strong>One-tap reports</strong> — share a live link with investors or your team</li>
+            <li class="reveal"><strong>Arabic &amp; English</strong> — full RTL support out of the box</li>
+            <li class="reveal"><strong>Works offline</strong> — your latest numbers, even without signal</li>
+          </ul>
+        </div>
+        <div class="phone reveal" id="phone" role="img" aria-label="NexaFlow mobile app preview">
+          <div class="screen">
+            <p class="screen-hi">Good morning</p>
+            <h3>Today at a glance</h3>
+            <div class="ring"><div>78%</div></div>
+            <div class="mini"><strong>$4,280</strong><p>Sales today · +31% vs yesterday</p></div>
+            <div class="mini"><strong>1,204</strong><p>New signups · best day this month</p></div>
+            <div class="mini"><strong>3 alerts</strong><p>Churn risk down · Campaign ROI up</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="section" id="pricing">
+      <h2 class="reveal">Simple pricing that scales with you</h2>
+      <p class="lead reveal">Start free for 14 days. No credit card, cancel anytime.</p>
+      <div class="price-grid">
+        <article class="plan reveal">
+          <h3>Starter</h3>
+          <p class="amount">$19<small>/mo</small></p>
+          <ul>
+            <li>3 dashboards</li>
+            <li>10K events / month</li>
+            <li>Email alerts</li>
+            <li>2 team seats</li>
+          </ul>
+          <a class="btn btn-ghost" href="#pricing">Start free</a>
+        </article>
+        <article class="plan plan-hot reveal">
+          <h3>Growth · Popular</h3>
+          <p class="amount">$49<small>/mo</small></p>
+          <ul>
+            <li>Unlimited dashboards</li>
+            <li>100K events / month</li>
+            <li>Slack &amp; WhatsApp alerts</li>
+            <li>10 team seats</li>
+            <li>Funnel insights</li>
+          </ul>
+          <a class="btn" href="#pricing">Start free</a>
+        </article>
+        <article class="plan reveal">
+          <h3>Scale</h3>
+          <p class="amount">$119<small>/mo</small></p>
+          <ul>
+            <li>Everything in Growth</li>
+            <li>1M events / month</li>
+            <li>Custom integrations</li>
+            <li>Unlimited seats</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn btn-ghost" href="#pricing">Talk to sales</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="section final">
+      <h2 class="reveal">Ready to see your numbers move?</h2>
+      <p class="lead reveal">Join 4,000+ teams already growing with NexaFlow.</p>
+      <a class="btn btn-big reveal" href="#pricing">Start your free trial</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><strong>NexaFlow</strong> — portfolio concept</span>
+    <span>Designed &amp; built by Mohamed Esmail · Front-End &amp; Motion Designer</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
