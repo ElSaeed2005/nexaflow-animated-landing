@@ -1,0 +1,17 @@
+# Keep the Docker build context small: the image only needs backend/.
+.git
+.github
+.vscode
+node_modules
+**/bin
+**/obj
+*.md
+*.html
+css
+js
+assets
+screenshots
+package.json
+render.yaml
+Dockerfile
+.dockerignore

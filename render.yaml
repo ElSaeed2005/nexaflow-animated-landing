@@ -1,0 +1,20 @@
+# Render Blueprint — JARVIS API (free Docker web service).
+# Deploy: Render dashboard -> New -> Blueprint -> connect this GitHub repo.
+# The front-end stays on GitHub Pages; this service is API-only.
+services:
+  - type: web
+    name: jarvis-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      # Optional but recommended: uncomment to set a real token-signing
+      # secret in the Render dashboard instead of the demo key in
+      # appsettings.json. (AuthService reads JWT_SECRET first.)
+      # - key: JWT_SECRET
+      #   sync: false
