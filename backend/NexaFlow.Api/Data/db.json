@@ -1,0 +1,161 @@
+{
+  "alerts": [
+    {
+      "channel": "whatsapp",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "enabled": true,
+      "id": "alr_1",
+      "message": "Reminder escalated: client call in 30 minutes, brief attached",
+      "threshold": 20,
+      "type": "revenue_spike"
+    },
+    {
+      "channel": "slack",
+      "createdAt": "2026-12-03T09:00:00.000Z",
+      "enabled": true,
+      "id": "alr_2",
+      "message": "3 approvals waiting: 2 email drafts, 1 payment",
+      "threshold": 5,
+      "type": "churn_risk"
+    },
+    {
+      "channel": "email",
+      "createdAt": "2026-12-05T09:00:00.000Z",
+      "enabled": false,
+      "id": "alr_3",
+      "message": "Morning brief ready: 9 tasks done, next meeting 10:00",
+      "threshold": 3,
+      "type": "campaign_roi"
+    }
+  ],
+  "demoRequests": [],
+  "metrics": {
+    "growth": [
+      {
+        "heightPercent": 34,
+        "revenue": 12400,
+        "signups": 820,
+        "week": 1
+      },
+      {
+        "heightPercent": 42,
+        "revenue": 15200,
+        "signups": 1010,
+        "week": 2
+      },
+      {
+        "heightPercent": 38,
+        "revenue": 13800,
+        "signups": 940,
+        "week": 3
+      },
+      {
+        "heightPercent": 55,
+        "revenue": 19800,
+        "signups": 1320,
+        "week": 4
+      },
+      {
+        "heightPercent": 48,
+        "revenue": 17400,
+        "signups": 1180,
+        "week": 5
+      },
+      {
+        "heightPercent": 63,
+        "revenue": 22600,
+        "signups": 1510,
+        "week": 6
+      },
+      {
+        "heightPercent": 58,
+        "revenue": 20900,
+        "signups": 1400,
+        "week": 7
+      },
+      {
+        "heightPercent": 72,
+        "revenue": 26100,
+        "signups": 1730,
+        "week": 8
+      },
+      {
+        "heightPercent": 66,
+        "revenue": 23800,
+        "signups": 1590,
+        "week": 9
+      },
+      {
+        "heightPercent": 84,
+        "revenue": 30400,
+        "signups": 2020,
+        "week": 10
+      },
+      {
+        "heightPercent": 78,
+        "revenue": 28100,
+        "signups": 1880,
+        "week": 11
+      },
+      {
+        "heightPercent": 96,
+        "revenue": 34700,
+        "signups": 2310,
+        "week": 12
+      }
+    ],
+    "overview": {
+      "activeUsers": {
+        "changePercent": 18,
+        "value": 316
+      },
+      "retention": {
+        "changePercent": 6,
+        "unit": "%",
+        "value": 98
+      },
+      "revenue": {
+        "changePercent": 24,
+        "display": 12847,
+        "unit": "tasks",
+        "value": 12847
+      }
+    }
+  },
+  "users": [
+    {
+      "email": "demo@jarvis.ai",
+      "id": "usr_demo",
+      "name": "Demo User",
+      "password": "demo1234",
+      "role": "admin",
+      "workspaceId": "ws_main"
+    }
+  ],
+  "workspaces": [
+    {
+      "currency": "EGP",
+      "id": "ws_main",
+      "members": 1,
+      "name": "Mohamed \u2014 Personal",
+      "plan": "pro",
+      "timezone": "Africa/Cairo"
+    },
+    {
+      "currency": "EGP",
+      "id": "ws_office",
+      "members": 12,
+      "name": "Office",
+      "plan": "team",
+      "timezone": "Africa/Cairo"
+    },
+    {
+      "currency": "EGP",
+      "id": "ws_home",
+      "members": 4,
+      "name": "Home",
+      "plan": "pro",
+      "timezone": "Africa/Cairo"
+    }
+  ]
+}
